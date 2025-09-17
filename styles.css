@@ -1,0 +1,216 @@
+:root {
+  --bg-light: #fafafa;
+  --bg-dark: #0d0d0d;
+  --line-light: rgba(0, 0, 0, 0.08);
+  --line-dark: rgba(255, 255, 255, 0.1);
+  --accent: #e55050;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-light);
+  background-image:
+    linear-gradient(to right, var(--line-light) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-light) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+  transition: background 0.4s ease;
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0; right: 0;
+  width: 60%; height: 60%;
+  background: radial-gradient(circle at bottom right, var(--bg-light) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+body.dark {
+  background-color: var(--bg-dark);
+  background-image:
+    linear-gradient(to right, var(--line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-dark) 1px, transparent 1px);
+}
+
+body.dark::after {
+  background: radial-gradient(circle at bottom right, var(--bg-dark) 0%, transparent 70%);
+}
+
+.skills {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.skills .container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  padding: 2rem;
+}
+
+.container-title {
+  text-align: center;
+}
+
+.section-title {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #111;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.skills-content {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.skills-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.skills-bg ul {
+ 
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  inset: 0;
+}
+
+
+
+
+.skills-bg .skill-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.skills-bg .skill-logo {
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+
+.skills-bg .skill-logo img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #fff);
+}
+
+.skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 200px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.skill-category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: #777;
+  opacity: 0.7;
+  transition: all 0.3s;
+}
+
+.skill-category.active,
+.skill-category:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.skill-category .arrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+}
+
+.skill-category.active .arrow {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.skills-box {
+  flex: 1;
+  max-width: 650px;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.skills-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill span {
+  font-weight: 500;
+  min-width: 80px;
+}
+
+.skill-bar {
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #f1c40f);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.skill-percent {
+  font-size: 0.9rem;
+  color: var(--accent);
+}

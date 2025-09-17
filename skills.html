@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Metadatos básicos -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Section</title>
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Sección de habilidades -->
+<section class="skills" id="skills">
+
+  <!-- Fondo animado con rejilla de íconos -->
+  <div class="skills-bg">
+    <!-- Capas para animación de logos (pueden usarse para parallax o stagger) -->
+    <ul></ul>
+    <ul></ul>
+    <ul></ul>
+    <ul></ul>
+  </div>
+
+  <!-- Contenedor principal del contenido -->
+  <div class="container">
+
+    <!-- Título de la sección -->
+    <div class="container-title">
+      <h2 class="section-title">Mis Habilidades</h2>
+    </div>
+
+    <!-- Contenido dividido en categorías y detalle -->
+    <div class="skills-content">
+
+      <!-- Navegación de categorías -->
+      <div class="skills-categories">
+        <!-- Cada categoría activa una vista distinta -->
+        <div class="skill-category active" data-category="frontend">
+          <span class="arrow">&gt;</span>
+          <span class="category-title">Frontend</span>
+        </div>
+        <div class="skill-category" data-category="backend">
+          <span class="arrow">&gt;</span>
+          <span class="category-title">Backend</span>
+        </div>
+        <div class="skill-category" data-category="design">
+          <span class="arrow">&gt;</span>
+          <span class="category-title">Diseño & Multimedia</span>
+        </div>
+        <div class="skill-category" data-category="tools">
+          <span class="arrow">&gt;</span>
+          <span class="category-title">Herramientas</span>
+        </div>
+      </div>
+
+      <!-- Caja dinámica que muestra las habilidades según la categoría seleccionada -->
+      <div class="skills-box">
+        <!-- Título de la categoría activa -->
+        <h3 class="skills-title">Frontend</h3>
+
+        <!-- Lista de habilidades renderizadas dinámicamente desde JS -->
+        <div class="skills-list" id="skills-list"></div>
+      </div>
+
+    </div> <!-- Fin de .skills-content -->
+
+  </div> <!-- Fin de .container -->
+
+</section>
+
+<!-- Script principal que gestiona la lógica de categorías y animaciones -->
+<script src="script.js"></script>
+
+</body>
+</html>
